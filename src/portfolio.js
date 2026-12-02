@@ -20,7 +20,7 @@ const greeting = {
   username: "Michael Ramirez",
   title: "Hi y'all, I'm Michael!",
   subTitle:
-    "Machine Learning Engineer at Flock Safety, working on the OCR and state classification task heads of a multi-task license plate recognition model deployed nationwide. Most of my job is figuring out why a model fails on the plates it has never seen, then closing that gap with better data. On the side I run independent research on whether ground-penetrating radar can find fossils, which is the closest I have gotten to the dinosaurs that got me into science in the first place. Either way, I care more about results that reproduce than results that impress.",
+    "Machine Learning Engineer focused on computer vision model quality. Most recently at Flock Safety, I shipped production updates to a nationwide license plate recognition model and built the evaluation and label-quality systems behind them. Most of my work is figuring out why a model fails, then fixing the data, the evaluation, or the pipeline that caused it. On the side I run independent research on whether ground-penetrating radar can find fossils, which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, model evaluation, or applied ML.",
   resumeLink: "./resume.pdf", // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
 };
@@ -45,11 +45,11 @@ const skillsSection = {
   subTitle:
     "PRODUCTION COMPUTER VISION, AND RESEARCH THAT REPORTS WHAT ACTUALLY HAPPENED",
   skills: [
-    "Own model quality for OCR and state classification heads on a production vision model, from head-level training through evaluation protocol and error analysis",
-    "Hunt down failure modes: character-confusion patterns, unfamiliar fonts, day and night capture, and the distribution shift that production data quietly introduces",
-    "Curate and repair training data, then fine-tune against it, which is usually where the real accuracy lives",
-    "Benchmark against third-party OCR and image-quality models to find weaknesses in our own",
-    "Build and monitor training pipelines through orchestration workflows, and partner with platform and tooling teams",
+    "Ship and validate production model releases, from controlled experiments through canary checks",
+    "Build label-quality systems: confident-learning scoring, data checks inside training pipelines, and review tools with versioned commits and rollback",
+    "Use foundation models and LLMs as independent annotators, with consensus rules and audited precision gates before any bulk change",
+    "Root-cause failures at production scale, separating data, evaluation, pipeline, and model problems",
+    "Implement methods from papers from scratch and test them against reference implementations before trusting them",
     "Run independent research end to end: falsifiable hypotheses, physics or zero-parameter baselines, and every number reproducible from committed artifacts"
   ],
 
@@ -64,10 +64,6 @@ https://fontawesome.com/icons?d=gallery */
     {
       skillName: "pytorch",
       customIcon: "src/logos/pytorch.svg"
-    },
-    {
-      skillName: "tensorflow",
-      customIcon: "src/logos/tensorflow.svg"
     },
     {
       skillName: "JavaScript",
@@ -136,7 +132,7 @@ const educationInfo = {
       subHeader:
         "Master of Science in Computer Science, Machine Learning Specialization",
       duration: "January 2025 - Expected May 2028",
-      desc: "Pursuing my M.S. in CS at Georgia Tech while working full time, one course at a time. Specializing in Machine Learning.",
+      desc: "Pursuing my M.S. in CS at Georgia Tech one course at a time, specializing in Machine Learning.",
       descBullets: [
         "Completed: Deep Learning, Reinforcement Learning, Machine Learning, Machine Learning for Trading, and AI Ethics.",
         "Coursework has been heavy on empirical evaluation: bias-variance analysis, learning curves, and model diagnostics across trees, ensembles, neural networks, and dimensionality reduction.",
@@ -151,7 +147,7 @@ const educationInfo = {
       desc: "Studied AI, machine learning, and deep learning, and got my first real research experience in surgical computer vision.",
       descBullets: [
         "Dean's List: Fall 2020, Spring 2021, Spring 2022, Spring 2024.",
-        "Contributed to a four-person research project on segmentation for robotic-assisted laparoscopic surgery, building the contour-correspondence component in OpenCV.",
+        "Contributed to a four-person research project on segmentation for robotic-assisted laparoscopic surgery, prototyping contour-matching analysis in OpenCV.",
         "Coursework in Machine Learning Fundamentals, Deep Learning, Statistical Computing, and Regression Analysis.",
         "Computational linear algebra and programming for large-scale data analysis."
       ]
@@ -176,19 +172,22 @@ const workExperiences = {
       role: "Machine Learning Engineer, Multimodal ML",
       company: "Flock Safety",
       companylogo: require("./assets/images/flocksafety.png"),
-      date: "October 2025 - Present",
-      desc: "Model quality for license plate OCR and state classification on a multi-task computer vision model running nationwide in production.",
+      date: "October 2025 - December 2026",
+      desc: "Model quality for Flock's production license plate and vehicle recognition models (10 task heads).",
       descBullets: [
-        "Develop and evaluate the license plate OCR and license plate state classification heads of the production license plate recognition model, covering head-level training, evaluation protocol, and error analysis.",
-        "Diagnose customer-reported misreads by isolating character-confusion patterns and unfamiliar plate fonts, tracing them to distribution shift in production data the deployed model was never trained against.",
-        "Drove edge-case plate categories from roughly 100% error on 100-plate sampled audits down to under 10% through targeted dataset curation and fine-tuning, measured by per-category F1 on held-out samples.",
-        "Monitor OCR and state prediction accuracy nationwide across all U.S. states and day/night capture conditions, investigating any category that drops below threshold and driving retraining.",
-        "Benchmark the production model against third-party OCR and image-quality models from Hugging Face to surface weaknesses and validate training data quality.",
-        "Run training pipelines through the platform team's Prefect orchestration workflows, and work on edge deployment and inference optimization for real-time video analytics."
+        "Developed and shipped the license plate OCR and state classification heads across two production model releases; credited in 14 company release notes for plate fixes in 19 states.",
+        "Built a label-quality platform for 5 license plate model heads: confident-learning scoring over 4M labels, in-pipeline data checks, and a review app with versioned data commits and rollback. Committed 50,000+ corrections to the November release.",
+        "Engineered a recheck-and-restore pipeline that re-scored committed label fixes against newer models, and set the precision gate required for all bulk label changes.",
+        "Built and validated a consensus relabeling pipeline pairing Claude as a vision annotator with an ensemble of Meta Perception Encoder, SigLIP 2, and SigLIP probes; identified about 80,000 relabels across license plate and vehicle datasets at 89% precision in testing, approved for rollout.",
+        "Improved recovered-plate readability from under 5% to over 90% by redesigning a plate-recovery filter's confidence thresholds across four controlled experiments; the recommendation shipped to production. Validated it in canary and traced a spike in dropped plates to a frame synchronization bug in the detection pipeline.",
+        "Diagnosed a stacked-character OCR failure across more than 12M production reads, isolating image resolution as the root cause.",
+        "Root-caused a vehicle model regression to a checkpoint-selection bug and fixed it upstream; detected train/holdout leakage that was inflating vehicle accuracy.",
+        "Implemented 12 published methods from scratch (confident learning, conformal prediction, influence functions, TracIn, AUM, PCGrad) and benchmarked each against reference implementations.",
+        "Reviewed teammates' pull requests daily, worked cross-functionally with annotation and platform teams, and built and taught an internal course on confident learning."
       ]
     },
     {
-      role: "Data Scientist",
+      role: "Jr. Data Scientist",
       company: "Marani Health",
       companylogo: require("./assets/images/marani.png"),
       date: "May 2024 - June 2025",
@@ -552,7 +551,7 @@ const twitterDetails = {
   display: false // Set true to display this section, defaults to false
 };
 
-const isHireable = false; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
+const isHireable = true; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
 
 export {
   illustration,
