@@ -20,7 +20,7 @@ const greeting = {
   username: "Michael Ramirez",
   title: "Hi y'all, I'm Michael!",
   subTitle:
-    "Machine Learning Engineer focused on computer vision model quality. Most recently at Flock Safety, I shipped production updates to a nationwide license plate recognition model and built the evaluation and label-quality systems behind them. Most of my work is figuring out why a model fails, then fixing the data, the evaluation, or the pipeline that caused it. On the side I run independent research on whether ground-penetrating radar can find fossils, which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, model evaluation, or applied ML.",
+    "Machine Learning Engineer focused on training, evaluating, and improving production computer vision models. Most recently at Flock Safety, I owned the training data and evaluation for plate reading and state prediction in a nationwide license plate recognition model across two production releases, and built the image search, evaluation, and label-quality systems behind it. Most of my work is figuring out why a model fails, then getting it the right data and proving the fix holds up. On the side I run independent research on domain shift in fossil detection, from ground-penetrating radar to museum specimen photos, which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, model evaluation, or applied ML.",
   resumeLink: "./resume.pdf", // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
 };
@@ -45,7 +45,8 @@ const skillsSection = {
   subTitle:
     "PRODUCTION COMPUTER VISION, AND RESEARCH THAT REPORTS WHAT ACTUALLY HAPPENED",
   skills: [
-    "Ship and validate production model releases, from controlled experiments through canary checks",
+    "Ship and validate production model releases, from controlled experiments through testing release candidates on live production data",
+    "Mine hard examples with embedding search: start from a failure, find thousands of similar production images, and turn them into training data",
     "Build label-quality systems: confident-learning scoring, data checks inside training pipelines, and review tools with versioned commits and rollback",
     "Use foundation models and LLMs as independent annotators, with consensus rules and audited precision gates before any bulk change",
     "Root-cause failures at production scale, separating data, evaluation, pipeline, and model problems",
@@ -173,17 +174,20 @@ const workExperiences = {
       company: "Flock Safety",
       companylogo: require("./assets/images/flocksafety.png"),
       date: "October 2025 - December 2026",
-      desc: "Model quality for Flock's production license plate and vehicle recognition models (10 task heads).",
+      desc: "Training data and evaluation for Flock's production license plate and vehicle recognition models, used nationwide.",
       descBullets: [
-        "Developed and shipped the license plate OCR and state classification heads across two production model releases; credited in 14 company release notes for plate fixes in 19 states.",
-        "Built a label-quality platform for 5 license plate model heads: confident-learning scoring over 4M labels, in-pipeline data checks, and a review app with versioned data commits and rollback. Committed 50,000+ corrections to the November release.",
-        "Engineered a recheck-and-restore pipeline that re-scored committed label fixes against newer models, and set the precision gate required for all bulk label changes.",
-        "Built and validated a consensus relabeling pipeline pairing Claude as a vision annotator with an ensemble of Meta Perception Encoder, SigLIP 2, and SigLIP probes; identified about 80,000 relabels across license plate and vehicle datasets at 89% precision in testing, approved for rollout.",
-        "Improved recovered-plate readability from under 5% to over 90% by redesigning a plate-recovery filter's confidence thresholds across four controlled experiments; the recommendation shipped to production. Validated it in canary and traced a spike in dropped plates to a frame synchronization bug in the detection pipeline.",
-        "Diagnosed a stacked-character OCR failure across more than 12M production reads, isolating image resolution as the root cause.",
-        "Root-caused a vehicle model regression to a checkpoint-selection bug and fixed it upstream; detected train/holdout leakage that was inflating vehicle accuracy.",
-        "Implemented 12 published methods from scratch (confident learning, conformal prediction, influence functions, TracIn, AUM, PCGrad) and benchmarked each against reference implementations.",
-        "Reviewed teammates' pull requests daily, worked cross-functionally with annotation and platform teams, and built and taught an internal course on confident learning."
+        "Owned training data, retraining, and evaluation for plate reading (OCR) and state classification across two production model releases; credited in 14 company release notes for fixes in 19 states.",
+        "Built a CLIP ViT image search pipeline for hard-example mining: it starts from a plate or vehicle the model got wrong, searches up to 500K production images for similar ones, refines the results over a few rounds, and drops near-duplicates to collect about 2K varied examples (lighting, occlusion, angle, characters) for labeling.",
+        "Used it to fix recurring errors in plate state, plate reading, plate type, and vehicle make, raising accuracy on those cases from about 0.2 F1 to 0.99. The team ran it weekly for customer issues and to get ahead of new ones, and it became a standalone internal service.",
+        "Built a label-quality platform for 5 license plate prediction tasks: automated mislabel detection (confident learning) over 4M labels, data checks, and a review app with version history and rollback. Shipped 50,000+ label corrections in a production model release.",
+        "Re-checked past label fixes with newer models, reverted the ones that didn't hold up, and set the accuracy bar all large label changes must now pass.",
+        "Raised the share of readable plates from a plate-recovery filter from under 5% to over 90% by redesigning its confidence thresholds across four controlled experiments; the change shipped to production.",
+        "Caught a spike in missed plates while testing a release candidate on millions of live production predictions, and traced it to a frame synchronization bug before release.",
+        "Diagnosed why the model misread plates with vertically stacked characters across more than 12M production reads: low image resolution.",
+        "Traced a vehicle model accuracy drop to a bug in how training checkpoints were selected and fixed it; caught test images leaking into training that were inflating vehicle accuracy.",
+        "Implemented 12 published methods from scratch (confident learning, conformal prediction, influence functions, TracIn, AUM, PCGrad) and checked each against reference implementations.",
+        "Built an automated relabeling pipeline where Claude (as an image labeler) and three vision foundation models (Meta Perception Encoder, SigLIP 2, SigLIP) must agree; found about 80,000 wrong labels at 89% precision in testing, approved for rollout.",
+        "Reviewed teammates' pull requests daily, worked with annotation and platform teams, and built and taught an internal course on confident learning."
       ]
     },
     {
@@ -343,12 +347,12 @@ const researchProjects = {
   subtitle: "INDEPENDENT RESEARCH, HYPOTHESES WRITTEN DOWN BEFORE THE RESULTS",
   projects: [
     {
-      title: "Non-Invasive Fossil Prospecting from Ground-Penetrating Radar",
+      title: "Domain Shift in Fossil Detection: Radar and Specimen Photos",
       date: "March 2026 - Present",
       status: "Active Research",
       association: "Independent Research, sole author",
       overview:
-        "Fossil discovery still runs on manual survey and a lot of digging. I am testing whether a subsurface anomaly detector trained on voids and utilities transfers to fossil-like targets, and my hypothesis says it should not. High-permittivity bone reflects negative at the top interface where a low-permittivity void reflects positive, and the bone contrast is roughly 1.7x weaker in dry sand. I validated that inversion in a 1D forward model first, then promoted it into a claim about machine learning transfer. Four sub-hypotheses, each with its falsification condition written down before anything was run, including one that treats a null result on real data as a publishable finding.",
+        "Fossil discovery still runs on manual survey and a lot of digging. I am testing whether a subsurface anomaly detector trained on voids and utilities transfers to fossil-like targets, and my hypothesis says it should not. High-permittivity bone reflects negative at the top interface where a low-permittivity void reflects positive, and the bone contrast is roughly 1.7x weaker in dry sand. I validated that inversion in a 1D forward model first, then promoted it into a claim about machine learning transfer. Four sub-hypotheses, each with its falsification condition written down before anything was run, including one that treats a null result on real data as a publishable finding. In December 2026 I opened a second thread with the same question on real data: whether vision foundation models looking at museum fossil photos learn the fossil or the museum that photographed it.",
       phases: [
         {
           title: "Controlled Synthetic Benchmark",
@@ -364,18 +368,26 @@ const researchProjects = {
           title: "Learned Detection and the Real-Data Anchor",
           description:
             "YOLOv8n detectors on synthetic B-scans reach mAP@0.5 of 0.58 to 0.60. Everything so far is synthetic. The open question, and the one that decides whether any of this matters, is whether it survives contact with real fossil GPR digitized from the literature."
+        },
+        {
+          title: "Museum Shortcut in Foundation Model Embeddings",
+          description:
+            "Four pre-registered experiments on about 8K CC0 museum fossil photos from GBIF, six museums. A linear probe on frozen DINOv2 and SigLIP 2 embeddings reaches about 0.76 balanced accuracy across 15 classes, but falls to about 0.45 on a museum it has never seen. Masking the photo borders and erasing the museum directions with LEACE both failed to close the gap, and comparing museums on the same genus did not remove the museum signal either. Why it happens is still open; that it happens is a reason to check before trusting these models on a new collection."
         }
       ],
       researchQuestions: [
         "Does a void-trained subsurface detector fail on fossil-like targets specifically because reflection polarity inverts, rather than because synthetic data just looks different?",
         "Can physics-grounded synthetic bone data plus polarity-aware adaptation measurably close that gap?",
-        "Does any of it transfer to real fossil GPR, and if not, is the negative result itself the contribution?"
+        "Does any of it transfer to real fossil GPR, and if not, is the negative result itself the contribution?",
+        "On real photos, do foundation models recognize the fossil or the museum that photographed it, and can that shortcut be removed?"
       ],
       tags: [
         "Computer Vision",
         "Signal Processing",
         "gprMax",
         "YOLOv8",
+        "DINOv2",
+        "SigLIP 2",
         "Physics Baselines",
         "Domain Shift",
         "Paleontology"
