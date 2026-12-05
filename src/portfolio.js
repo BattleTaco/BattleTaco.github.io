@@ -231,11 +231,11 @@ const workExperiences = {
       ]
     },
     {
-      role: "Machine Learning Engineer",
+      role: "Freelance Machine Learning Engineer",
       company: "i4Score",
       companylogo: require("./assets/images/i4.png"),
       date: "January 2022 - May 2022",
-      desc: "Scored Michigan tech companies on business viability so local investors could triage which ones to look at.",
+      desc: "Freelance project for the founder: scored Michigan tech companies on business viability so local investors could triage which ones to look at.",
       descBullets: [
         "Built a Scrapy-based web scraping pipeline collecting structured profiles for 2,000+ Michigan tech companies.",
         "Engineered a regex and Pandas preprocessing pipeline that improved feature quality for downstream models.",
