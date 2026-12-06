@@ -187,6 +187,7 @@ const workExperiences = {
         "Traced a vehicle model accuracy drop to a bug in how training checkpoints were selected and fixed it; caught test images leaking into training that were inflating vehicle accuracy.",
         "Implemented 12 published methods from scratch (confident learning, conformal prediction, influence functions, TracIn, AUM, PCGrad) and checked each against reference implementations.",
         "Built an automated relabeling pipeline where Claude (as an image labeler) and three vision foundation models (Meta Perception Encoder, SigLIP 2, SigLIP) must agree; found about 80,000 wrong labels at 89% precision in testing, approved for rollout.",
+        "Supported edge deployment: exported models for on-device inference, benchmarked latency and memory on edge hardware, and tested quantization.",
         "Reviewed teammates' pull requests daily, worked with annotation and platform teams, and built and taught an internal course on confident learning."
       ]
     },
