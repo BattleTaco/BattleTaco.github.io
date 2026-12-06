@@ -355,7 +355,7 @@ const researchProjects = {
       status: "Active Research",
       association: "Independent Research, sole author",
       overview:
-        "Fossil discovery still runs on manual survey and a lot of digging. I am testing whether a subsurface anomaly detector trained on voids and utilities transfers to fossil-like targets, and my hypothesis says it should not. High-permittivity bone reflects negative at the top interface where a low-permittivity void reflects positive, and the bone contrast is roughly 1.7x weaker in dry sand. I validated that inversion in a 1D forward model first, then promoted it into a claim about machine learning transfer. Four sub-hypotheses, each with its falsification condition written down before anything was run, including one that treats a null result on real data as a publishable finding. In December 2026 I opened a second thread with the same question on real data: whether vision foundation models looking at museum fossil photos learn the fossil or the museum that photographed it.",
+        "When a vision model works, has it learned the object, or the setting the data was captured in? That gap, called domain shift, is why models that look great in testing break in production. I study it on fossils across two kinds of data: simulated ground-penetrating radar, where I control every variable, and real museum photos, where I don't. Every experiment's hypothesis and pass/fail rule is written down before it runs, and I report the results that go against me.",
       phases: [
         {
           title: "Controlled Synthetic Benchmark",
@@ -368,9 +368,9 @@ const researchProjects = {
             "A Ricker-pulse matched filter with zero learned parameters that reads reflection polarity from normalized cross-correlation. It classifies all four conditions correctly and groups the anti-bone control with the void exactly as the mechanism predicts. If a CNN cannot beat this, the extra complexity has not earned its place."
         },
         {
-          title: "Learned Detection and the Real-Data Anchor",
+          title: "What the Detector Actually Learns",
           description:
-            "YOLOv8n detectors on synthetic B-scans reach mAP@0.5 of 0.58 to 0.60. Everything so far is synthetic. The open question, and the one that decides whether any of this matters, is whether it survives contact with real fossil GPR digitized from the literature."
+            "I trained 75 YOLOv8 detectors on 800 simulated scans that sweep the target from void-like to bone-like. A detector trained on voids still finds bone-like targets but boxes the wrong echo: a dense target focuses energy onto its base like a lens, so its strongest echo comes from the bottom, and that's what the detector boxes. My original hypothesis was that the flipped polarity causes the failure. It doesn't: a detector trained with the sign removed fails the same way, and so does one tested under realistic 3D antenna models. I also caught near-duplicate scenes leaking between my own train and test folds, regrouped them, and retrained everything; two conclusions changed and I report the corrected ones. On published fossil radargrams the detector doesn't find bone, so the real-data question is still open."
         },
         {
           title: "Museum Shortcut in Foundation Model Embeddings",
@@ -379,7 +379,7 @@ const researchProjects = {
         }
       ],
       researchQuestions: [
-        "Does a void-trained subsurface detector fail on fossil-like targets specifically because reflection polarity inverts, rather than because synthetic data just looks different?",
+        "Does a void-trained subsurface detector fail on fossil-like targets because reflection polarity inverts? (Tested: no. It fails on echo geometry.)",
         "Can physics-grounded synthetic bone data plus polarity-aware adaptation measurably close that gap?",
         "Does any of it transfer to real fossil GPR, and if not, is the negative result itself the contribution?",
         "On real photos, do foundation models recognize the fossil or the museum that photographed it, and can that shortcut be removed?"
