@@ -187,8 +187,9 @@ const workExperiences = {
         "Traced a vehicle model accuracy drop to a bug in how training checkpoints were selected and fixed it; caught test images leaking into training that were inflating vehicle accuracy.",
         "Implemented 12 published methods from scratch (confident learning, conformal prediction, influence functions, TracIn, AUM, PCGrad) and checked each against reference implementations.",
         "Built an automated relabeling pipeline where Claude (as an image labeler) and three vision foundation models (Meta Perception Encoder, SigLIP 2, SigLIP) must agree; found about 80,000 wrong labels at 89% precision in testing, approved for rollout.",
-        "Supported edge deployment: exported models for on-device inference, benchmarked latency and memory on edge hardware, and tested quantization.",
-        "Reviewed teammates' pull requests daily, worked with annotation and platform teams, and built and taught an internal course on confident learning."
+        "Exported models to ONNX for edge devices and tested quantization. Every release was checked on live production traffic before shipping: identical outputs between runtimes, no added latency, accuracy gains on the targeted plates and vehicles, and no drop on random plates.",
+        "Presented and taught papers at our team paper reviews, including Confident Learning, GEN3C, MMFlash, TCP4D, and SAM 3D, and built an internal course on confident learning.",
+        "Reviewed teammates' pull requests daily and worked closely with the annotation and platform teams."
       ]
     },
     {
@@ -348,7 +349,7 @@ const researchProjects = {
   subtitle: "INDEPENDENT RESEARCH, HYPOTHESES WRITTEN DOWN BEFORE THE RESULTS",
   projects: [
     {
-      title: "Domain Shift in Fossil Detection: Radar and Specimen Photos",
+      title: "Why Detectors Fail on New Data: Fossils in Radar and Museum Photos",
       date: "March 2026 - Present",
       status: "Active Research",
       association: "Independent Research, sole author",
