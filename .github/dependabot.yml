@@ -38,3 +38,9 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      # Security fixes were still arriving one PR per package, and each one's
+      # lockfile failed npm ci on its own. One grouped PR resolves them together.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
