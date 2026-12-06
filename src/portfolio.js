@@ -349,7 +349,8 @@ const researchProjects = {
   subtitle: "INDEPENDENT RESEARCH, HYPOTHESES WRITTEN DOWN BEFORE THE RESULTS",
   projects: [
     {
-      title: "Why Detectors Fail on New Data: Fossils in Radar and Museum Photos",
+      title:
+        "Why Detectors Fail on New Data: Fossils in Radar and Museum Photos",
       date: "March 2026 - Present",
       status: "Active Research",
       association: "Independent Research, sole author",
