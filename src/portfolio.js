@@ -20,7 +20,7 @@ const greeting = {
   username: "Michael Ramirez",
   title: "Hi y'all, I'm Michael!",
   subTitle:
-    "Machine Learning Engineer focused on training, evaluating, and improving production computer vision models. Most recently at Flock Safety, I owned the training data and evaluation for plate reading and state prediction in a nationwide license plate recognition model across two production releases, and built the image search, evaluation, and label-quality systems behind it. Most of my work is figuring out why a model fails, then getting it the right data and proving the fix holds up. On the side I run independent research on domain shift in fossil detection, from ground-penetrating radar to museum specimen photos, which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, model evaluation, or applied ML.",
+    "Machine Learning Engineer focused on training, evaluating, and improving production computer vision models. Most recently at Flock Safety, I owned the training data and evaluation for plate reading and state prediction in a nationwide license plate recognition model across two production releases, and built the image search, evaluation, and label-quality systems behind it. Most of my work is figuring out why a model fails, then getting it the right data and proving the fix holds up. On the side I research why detectors fail on new data, using fossils in ground-penetrating radar and museum photos, which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, multimodal, or edge ML, remote or in the Twin Cities.",
   resumeLink: "./resume.pdf", // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
 };
@@ -187,7 +187,9 @@ const workExperiences = {
         "Traced a vehicle model accuracy drop to a bug in how training checkpoints were selected and fixed it; caught test images leaking into training that were inflating vehicle accuracy.",
         "Implemented 12 published methods from scratch (confident learning, conformal prediction, influence functions, TracIn, AUM, PCGrad) and checked each against reference implementations.",
         "Built an automated relabeling pipeline where Claude (as an image labeler) and three vision foundation models (Meta Perception Encoder, SigLIP 2, SigLIP) must agree; found about 80,000 wrong labels at 89% precision in testing, approved for rollout.",
-        "Reviewed teammates' pull requests daily, worked with annotation and platform teams, and built and taught an internal course on confident learning."
+        "Exported models to ONNX for edge devices and tested quantization. Every release was checked on live production traffic before shipping: identical outputs between runtimes, no added latency, accuracy gains on the targeted plates and vehicles, and no drop on random plates.",
+        "Presented and taught papers at our team paper reviews, including Confident Learning, GEN3C, MMFlash, TCP4D, and SAM 3D, and built an internal course on confident learning.",
+        "Reviewed teammates' pull requests daily and worked closely with the annotation and platform teams."
       ]
     },
     {
@@ -347,7 +349,8 @@ const researchProjects = {
   subtitle: "INDEPENDENT RESEARCH, HYPOTHESES WRITTEN DOWN BEFORE THE RESULTS",
   projects: [
     {
-      title: "Domain Shift in Fossil Detection: Radar and Specimen Photos",
+      title:
+        "Why Detectors Fail on New Data: Fossils in Radar and Museum Photos",
       date: "March 2026 - Present",
       status: "Active Research",
       association: "Independent Research, sole author",
