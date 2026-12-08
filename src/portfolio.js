@@ -442,6 +442,22 @@ const researchProjects = {
           {label: "Sign control (opposite sign)", value: 0.02}
         ]
       },
+      figures: [
+        {
+          src: require("./assets/images/paleo_radar.jpg"),
+          alt:
+            "Simulated radar scans from a void-like to a bone-like target, with apex traces and the reflection sign across all geometry cells",
+          caption:
+            "Radar paper, Figure 1. Simulated B-scans from void-like (left) to bone-like (right), with the geometric label box in green. The dense target's strongest echo sits at its base, below the box. All radar results are synthetic."
+        },
+        {
+          src: require("./assets/images/paleo_museum.jpg"),
+          alt:
+            "Eight Triarthrus trilobite specimens from two museums, shown as full photo, cutout and outline",
+          caption:
+            "Museum photo paper, Figure 2. One genus, Triarthrus, four specimens each from two museums drawn at random: full photo, cutout and outline only. Across all six museums, the outline alone carries most of the museum signal. CC0 photos via GBIF."
+        }
+      ],
       motivation:
         "Dinosaurs got me into science before anything else did. This sits right where machine learning meets paleontology, and I would rather find out honestly whether ML can help paleontologists than assume it can."
     }
