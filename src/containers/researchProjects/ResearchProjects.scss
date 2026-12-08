@@ -188,6 +188,36 @@
   font-weight: 400;
 }
 
+.research-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.research-figure {
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  figcaption {
+    font-size: 14px;
+    line-height: 1.6;
+    color: $cardSubtitle;
+    margin-top: 0.5rem;
+  }
+}
+
+.research-card-featured-dark .research-figure figcaption {
+  color: rgba(255, 255, 255, 0.6);
+}
+
 .research-card-desc-featured {
   font-size: 17px;
   color: $cardSubtitle;

@@ -85,6 +85,18 @@ export default function ResearchProjects() {
                     {/* Measured result */}
                     {project.chart && <ResultChart chart={project.chart} />}
 
+                    {/* Figures from the papers */}
+                    {project.figures && project.figures.length > 0 && (
+                      <div className="research-figures">
+                        {project.figures.map((fig, k) => (
+                          <figure key={k} className="research-figure">
+                            <img src={fig.src} alt={fig.alt} loading="lazy" />
+                            <figcaption>{fig.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+
                     {/* Research Phases */}
                     {project.phases && project.phases.length > 0 && (
                       <div className="research-phases">
