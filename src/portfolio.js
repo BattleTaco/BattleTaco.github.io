@@ -406,7 +406,7 @@ const researchProjects = {
         {
           title: "Museum Shortcut in Foundation Model Embeddings",
           description:
-            "Fourteen pre-registered experiments on CC0 fossil photos from six museums on GBIF. A linear probe on frozen DINOv2 and SigLIP 2 embeddings loses 0.29 and 0.32 balanced accuracy on a museum it has never seen. The museum stays readable inside a single genus (47 genera) and, where it can be tested, a single species, so it isn't just which taxa a museum holds. The background alone keeps all of the museum signal, a cutout of the fossil on white keeps 83 to 86% of it, and a convex hull of the outline keeps 84 to 86%: most of it is gross shape. Four experiments failed their own quality gates and are reported as failed. Anyone training on museum photos should hold out whole museums when testing."
+            "Fourteen pre-registered experiments on openly licensed (CC0 and CC BY 4.0) fossil photos from six museums on GBIF. A linear probe on frozen DINOv2 and SigLIP 2 embeddings loses 0.29 and 0.32 balanced accuracy on a museum it has never seen. The museum stays readable inside a single genus (47 genera) and, where it can be tested, a single species, so it isn't just which taxa a museum holds. The background alone keeps all of the museum signal, a cutout of the fossil on white keeps 83 to 86% of it, and a convex hull of the outline keeps 84 to 86%: most of it is gross shape. Four experiments failed their own quality gates and are reported as failed. Anyone training on museum photos should hold out whole museums when testing."
         }
       ],
       researchQuestions: [
