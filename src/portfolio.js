@@ -20,7 +20,7 @@ const greeting = {
   username: "Michael Ramirez",
   title: "Hi y'all, I'm Michael!",
   subTitle:
-    "Machine Learning Engineer focused on training, evaluating, and improving production computer vision models. Most recently at Flock Safety, I owned the training data and evaluation for plate reading and state prediction in a nationwide license plate recognition model across two production releases, and built the image search, evaluation, and label-quality systems behind it. Most of my work is figuring out why a model fails, then getting it the right data and proving the fix holds up. On the side I research why detectors fail on new data, using fossils in ground-penetrating radar and museum photos, which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, multimodal, or edge ML, remote or in the Twin Cities.",
+    "Machine Learning Engineer focused on training, evaluating, and improving production computer vision models. Most recently at Flock Safety, I owned the training data and evaluation for plate reading and state prediction in a nationwide license plate recognition model across two production releases, and built the image search, evaluation, and label-quality systems behind it. Most of my work is figuring out why a model fails, then getting it the right data and proving the fix holds up. On the side I research why detectors fail on new data, using fossils in ground-penetrating radar and museum photos (two sole-author papers now under review), which is the closest I have gotten to the dinosaurs that got me into science in the first place. I'm currently looking for my next ML engineering role in computer vision, multimodal, or edge ML, remote or in the Twin Cities.",
   resumeLink: "./resume.pdf", // Set to empty to hide the button
   displayGreeting: true // Set false to hide this section, defaults to true
 };
@@ -262,6 +262,37 @@ const completedProjects = {
   projects: [
     {
       title:
+        "Does CLIP Hard-Example Mining Beat Random Labeling? A Pre-Registered Public Replication",
+      date: "Dec 2026",
+      association: "Independent",
+      description:
+        "A from-scratch, public version of the CLIP hard-example mining pipeline I built in production, with nothing taken from the production system. Search an unlabeled pool for images that look like a model's failures, label those, and compare against random and uncertainty sampling at the same label budget. VMMRdb, 100 vehicle classes, 60,000 images; seven strategies, 5 seeds, five full runs, every decision rule written down before its run. Mining beats random on the failing classes in all five runs and beats CLIP's text side alone, but it wins mostly by spending more labels there, the other 80 classes lose about 2 points, and the pre-registered guardrail fails every time. Its edge over uncertainty sampling held in 3 of 5 runs and was not significant with ResNet-50. Along the way I found same-listing photos straddling test and pool and added grouped splits to rule that out.",
+      tags: [
+        "CLIP",
+        "Active Learning",
+        "Hard-Example Mining",
+        "Pre-Registration",
+        "Bootstrap CIs"
+      ],
+      icon: "fas fa-magnifying-glass",
+      link: "https://github.com/BattleTaco/clip-hard-example-mining",
+      linkLabel: "Code, plan and every result",
+      chart: {
+        type: "bars",
+        title:
+          "CLIP mining vs each baseline, accuracy on the 20 failing classes (strongest leakage control)",
+        caption:
+          "Paired differences in points at the final round, 5 seeds. The other 80 classes lose 1.8 points against random, so it is not a free win.",
+        unit: " pts",
+        series: [
+          {label: "vs random", value: 4.9, highlight: true},
+          {label: "vs uncertainty", value: 2.9},
+          {label: "vs CLIP text-only", value: 2.4}
+        ]
+      }
+    },
+    {
+      title:
         "Predicting Receiver Openness at the Throw: A Multi-Agent Spatio-Temporal Transformer",
       date: "Jan 2026 - Aug 2026",
       association: "Georgia Institute of Technology",
@@ -352,15 +383,15 @@ const researchProjects = {
       title:
         "Why Detectors Fail on New Data: Fossils in Radar and Museum Photos",
       date: "March 2026 - Present",
-      status: "Active Research",
+      status: "Two papers under review",
       association: "Independent Research, sole author",
       overview:
-        "When a vision model works, has it learned the object, or the setting the data was captured in? That gap, called domain shift, is why models that look great in testing break in production. I study it on fossils across two kinds of data: simulated ground-penetrating radar, where I control every variable, and real museum photos, where I don't. Every experiment's hypothesis and pass/fail rule is written down before it runs, and I report the results that go against me.",
+        "When a vision model works, has it learned the object, or the setting the data was captured in? That gap, called domain shift, is why models that look great in testing break in production. I study it on fossils across two kinds of data: simulated ground-penetrating radar, where I control every variable, and real museum photos, where I don't. Every experiment's hypothesis and pass/fail rule is written down before it runs, and I report the results that go against me. Both studies are now written up and under review: the radar paper at the Journal of Applied Geophysics, the museum photo paper at Palaeontologia Electronica.",
       phases: [
         {
           title: "Controlled Synthetic Benchmark",
           description:
-            "A gprMax benchmark that holds scene geometry, depth, host medium, and target geometry constant and varies only the target dielectric, emitting each scene once per target type under a shared ID so conditions pair exactly. Four conditions: void, bone, a magnitude-matched anti-bone control that isolates polarity from contrast strength, and a null with no contrast."
+            "800 B-scans simulated with gprMax in two host media, sweeping the target's reflection coefficient from void-like to bone-like while holding geometry fixed, so every condition pairs exactly. A control of equal strength and opposite sign isolates polarity from contrast. A fidelity gate checks the simulations against published fossil GPR before any detector sees them."
         },
         {
           title: "Physics Baseline Before Deep Learning",
@@ -370,25 +401,26 @@ const researchProjects = {
         {
           title: "What the Detector Actually Learns",
           description:
-            "I trained 75 YOLOv8 detectors on 800 simulated scans that sweep the target from void-like to bone-like. A detector trained on voids still finds bone-like targets but boxes the wrong echo: a dense target focuses energy onto its base like a lens, so its strongest echo comes from the bottom, and that's what the detector boxes. My original hypothesis was that the flipped polarity causes the failure. It doesn't: a detector trained with the sign removed fails the same way, and so does one tested under realistic 3D antenna models. I also caught near-duplicate scenes leaking between my own train and test folds, regrouped them, and retrained everything; two conclusions changed and I report the corrected ones. On published fossil radargrams the detector doesn't find bone, so the real-data question is still open."
+            "I trained 225 detectors (YOLOv8n and RT-DETR-l, geometry-grouped 5-fold cross-validation, 5 seeds). A detector trained on voids still finds dense targets in the right place, losing only 0.10 average precision when a hit just has to land on the target's column, but it loses 0.76 at IoU 0.5: a dense target focuses energy onto its base like a lens, so its strongest echo comes from the bottom, and that's what the detector boxes. My original hypothesis was that the flipped polarity causes the failure. It doesn't: the equal-strength, opposite-sign control differs by only 0.02, a detector trained with the sign removed fails the same way, and so does one tested under 3D models of two commercial antennas. I also caught near-duplicate scenes leaking between my own train and test folds, regrouped them, and retrained everything; two conclusions changed and I report the corrected ones. On published fossil radargrams the detector doesn't find bone, so the real-data question is still open."
         },
         {
           title: "Museum Shortcut in Foundation Model Embeddings",
           description:
-            "Four pre-registered experiments on about 8K CC0 museum fossil photos from GBIF, six museums. A linear probe on frozen DINOv2 and SigLIP 2 embeddings reaches about 0.76 balanced accuracy across 15 classes, but falls to about 0.45 on a museum it has never seen. Masking the photo borders and erasing the museum directions with LEACE both failed to close the gap, and comparing museums on the same genus did not remove the museum signal either. Why it happens is still open; that it happens is a reason to check before trusting these models on a new collection."
+            "Fourteen pre-registered experiments on CC0 fossil photos from six museums on GBIF. A linear probe on frozen DINOv2 and SigLIP 2 embeddings loses 0.29 and 0.32 balanced accuracy on a museum it has never seen. The museum stays readable inside a single genus (47 genera) and, where it can be tested, a single species, so it isn't just which taxa a museum holds. The background alone keeps all of the museum signal, a cutout of the fossil on white keeps 83 to 86% of it, and a convex hull of the outline keeps 84 to 86%: most of it is gross shape. Four experiments failed their own quality gates and are reported as failed. Anyone training on museum photos should hold out whole museums when testing."
         }
       ],
       researchQuestions: [
         "Does a void-trained subsurface detector fail on fossil-like targets because reflection polarity inverts? (Tested: no. It fails on echo geometry.)",
         "Can physics-grounded synthetic bone data plus polarity-aware adaptation measurably close that gap?",
         "Does any of it transfer to real fossil GPR, and if not, is the negative result itself the contribution?",
-        "On real photos, do foundation models recognize the fossil or the museum that photographed it, and can that shortcut be removed?"
+        "On real photos, do foundation models recognize the fossil or the museum that photographed it? (Tested: the museum. It survives cutting out the background and lives mostly in outline shape.)"
       ],
       tags: [
         "Computer Vision",
         "Signal Processing",
         "gprMax",
         "YOLOv8",
+        "RT-DETR",
         "DINOv2",
         "SigLIP 2",
         "Physics Baselines",
@@ -398,25 +430,16 @@ const researchProjects = {
       icon: "fas fa-bone",
       githubLink: "https://github.com/BattleTaco/paleo-gpr-ml",
       chart: {
-        type: "polarity",
-        title: "Physics baseline separates bone from voids by polarity alone",
+        type: "bars",
+        title:
+          "Average precision a void-trained detector loses against a dense-trained one",
         caption:
-          "Top-interface reflection sign, dry sand at 400 MHz. The anti-bone control carries bone's contrast magnitude with a void's sign, and the filter groups it with the void. Zero learned parameters, synthetic gprMax data.",
-        rows: [
-          {label: "Void", eps: "ε = 1.0", sign: 1, detected: true},
-          {label: "Bone", eps: "ε = 9.0", sign: -1, detected: true},
-          {
-            label: "Anti-bone (control)",
-            eps: "ε = 1.8",
-            sign: 1,
-            detected: true
-          },
-          {
-            label: "Null (no contrast)",
-            eps: "ε = 4.0",
-            sign: 0,
-            detected: false
-          }
+          "It finds the target (small loss when a hit only has to land on its column) but boxes the wrong echo (large loss at IoU 0.5). The equal-strength, opposite-sign control barely moves, so polarity is not the cause. Synthetic gprMax data, 225 detectors, 95% CIs in the paper.",
+        max: 1,
+        series: [
+          {label: "Loss at IoU 0.5", value: 0.76, highlight: true},
+          {label: "Loss at column hit", value: 0.1},
+          {label: "Sign control (opposite sign)", value: 0.02}
         ]
       },
       motivation:
