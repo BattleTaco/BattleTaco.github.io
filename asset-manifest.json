@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/static/css/main.290a0af6.css",
-    "main.js": "/static/js/main.59496a99.js",
+    "main.js": "/static/js/main.2054483d.js",
     "static/css/307.a441a08c.chunk.css": "/static/css/307.a441a08c.chunk.css",
     "static/js/307.dd005763.chunk.js": "/static/js/307.dd005763.chunk.js",
     "static/css/243.1515d282.chunk.css": "/static/css/243.1515d282.chunk.css",
     "static/js/243.16d16502.chunk.js": "/static/js/243.16d16502.chunk.js",
     "static/css/266.c423f71b.chunk.css": "/static/css/266.c423f71b.chunk.css",
     "static/js/266.3bfeeb66.chunk.js": "/static/js/266.3bfeeb66.chunk.js",
-    "static/css/66.97a50409.chunk.css": "/static/css/66.97a50409.chunk.css",
-    "static/js/66.b2512c77.chunk.js": "/static/js/66.b2512c77.chunk.js",
+    "static/css/66.a9d8839a.chunk.css": "/static/css/66.a9d8839a.chunk.css",
+    "static/js/66.7b04c8fd.chunk.js": "/static/js/66.7b04c8fd.chunk.js",
     "static/css/196.7914633c.chunk.css": "/static/css/196.7914633c.chunk.css",
     "static/js/196.19b40269.chunk.js": "/static/js/196.19b40269.chunk.js",
     "static/css/211.59647df2.chunk.css": "/static/css/211.59647df2.chunk.css",
@@ -31,6 +31,8 @@
     "static/css/990.c6a7ee28.chunk.css": "/static/css/990.c6a7ee28.chunk.css",
     "static/js/990.a1d927c8.chunk.js": "/static/js/990.a1d927c8.chunk.js",
     "static/media/Montserrat-Regular.ttf": "/static/media/Montserrat-Regular.3cd786652b8a2e9d41f2.ttf",
+    "static/media/paleo_radar.jpg": "/static/media/paleo_radar.5224b762500fcd118ba4.jpg",
+    "static/media/paleo_museum.jpg": "/static/media/paleo_museum.6a3365713120f41967da.jpg",
     "static/media/Agustina.woff": "/static/media/Agustina.eb0c59dda4cc308cba96.woff",
     "static/media/resume.pdf": "/static/media/resume.b99c13088e8072d762b6.pdf",
     "static/media/nvidia_logo.png": "/static/media/nvidia_logo.05f5ccebcabdbcb26c7e.png",
@@ -55,15 +57,15 @@
     "static/media/tensorflow.svg": "/static/media/tensorflow.2c1801bb18ea8780cb4a759879fe54ce.svg",
     "static/media/fastapi.svg": "/static/media/fastapi.e27a69fbe2d74697fc18093e3871e78c.svg",
     "main.290a0af6.css.map": "/static/css/main.290a0af6.css.map",
-    "main.59496a99.js.map": "/static/js/main.59496a99.js.map",
+    "main.2054483d.js.map": "/static/js/main.2054483d.js.map",
     "307.a441a08c.chunk.css.map": "/static/css/307.a441a08c.chunk.css.map",
     "307.dd005763.chunk.js.map": "/static/js/307.dd005763.chunk.js.map",
     "243.1515d282.chunk.css.map": "/static/css/243.1515d282.chunk.css.map",
     "243.16d16502.chunk.js.map": "/static/js/243.16d16502.chunk.js.map",
     "266.c423f71b.chunk.css.map": "/static/css/266.c423f71b.chunk.css.map",
     "266.3bfeeb66.chunk.js.map": "/static/js/266.3bfeeb66.chunk.js.map",
-    "66.97a50409.chunk.css.map": "/static/css/66.97a50409.chunk.css.map",
-    "66.b2512c77.chunk.js.map": "/static/js/66.b2512c77.chunk.js.map",
+    "66.a9d8839a.chunk.css.map": "/static/css/66.a9d8839a.chunk.css.map",
+    "66.7b04c8fd.chunk.js.map": "/static/js/66.7b04c8fd.chunk.js.map",
     "196.7914633c.chunk.css.map": "/static/css/196.7914633c.chunk.css.map",
     "196.19b40269.chunk.js.map": "/static/js/196.19b40269.chunk.js.map",
     "211.59647df2.chunk.css.map": "/static/css/211.59647df2.chunk.css.map",
@@ -87,6 +89,6 @@
   },
   "entrypoints": [
     "static/css/main.290a0af6.css",
-    "static/js/main.59496a99.js"
+    "static/js/main.2054483d.js"
   ]
 }
