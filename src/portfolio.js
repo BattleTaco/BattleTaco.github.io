@@ -266,7 +266,7 @@ const completedProjects = {
       date: "Dec 2026",
       association: "Independent",
       description:
-        "A from-scratch, public version of the CLIP hard-example mining pipeline I built in production, with nothing taken from the production system. Search an unlabeled pool for images that look like a model's failures, label those, and compare against random and uncertainty sampling at the same label budget. VMMRdb, 100 vehicle classes, 60,000 images; seven strategies, 5 seeds, five full runs, every decision rule written down before its run. Mining beats random on the failing classes in all five runs and beats CLIP's text side alone, but it wins mostly by spending more labels there, the other 80 classes lose about 2 points, and the pre-registered guardrail fails every time. Its edge over uncertainty sampling held in 3 of 5 runs and was not significant with ResNet-50. Along the way I found same-listing photos straddling test and pool and added grouped splits to rule that out.",
+        "A from-scratch, public version of the CLIP hard-example mining pipeline I built in production, with nothing taken from the production system. Search an unlabeled pool for images that look like a model's failures, label those, and compare against random and uncertainty sampling at the same label budget. VMMRdb, 100 vehicle classes, 60,000 images; seven strategies, 5 seeds, five full runs, every decision rule written down before its run. Mining beats random on the failing classes in all five runs and beats CLIP's text side alone, but it wins mostly by spending more labels there, the other 80 classes lose about 2 points, and the pre-registered guardrail fails every time. Its edge over uncertainty sampling held in 3 of 5 runs and was not significant with ResNet-50. Along the way I found same-listing photos straddling test and pool and added grouped splits to rule that out. On a second dataset, Stanford Cars (196 classes), mining beat random and uncertainty by about 10 points on the 40 failing classes, with all 5 seeds positive, but it could not be told apart from CLIP's text side alone, and the guardrail failed again. Code and results are archived on Zenodo (DOI 10.5281/zenodo.24983331).",
       tags: [
         "CLIP",
         "Active Learning",
@@ -280,7 +280,7 @@ const completedProjects = {
       chart: {
         type: "bars",
         title:
-          "CLIP mining vs each baseline, accuracy on the 20 failing classes (strongest leakage control)",
+          "CLIP mining vs each baseline, accuracy on the 20 failing classes (VMMRdb, strongest leakage control)",
         caption:
           "Paired differences in points at the final round, 5 seeds. The other 80 classes lose 1.8 points against random, so it is not a free win.",
         unit: " pts",
