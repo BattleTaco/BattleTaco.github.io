@@ -277,6 +277,8 @@ const completedProjects = {
       icon: "fas fa-magnifying-glass",
       link: "https://github.com/BattleTaco/clip-hard-example-mining",
       linkLabel: "Code, plan and every result",
+      demoLink: "https://huggingface.co/spaces/battletaco/clip-failure-search",
+      demoLabel: "Try it in your browser",
       chart: {
         type: "bars",
         title:

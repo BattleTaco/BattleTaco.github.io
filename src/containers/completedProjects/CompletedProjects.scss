@@ -249,6 +249,9 @@
 
 .project-card-actions {
   margin: 16px 0 4px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .project-link-btn {
