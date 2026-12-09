@@ -86,6 +86,21 @@ export default function CompletedProjects() {
                           <i className="fab fa-github"></i>{" "}
                           {project.linkLabel || "View on GitHub"}
                         </a>
+                        {project.demoLink && (
+                          <a
+                            href={project.demoLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={
+                              isDark
+                                ? "project-link-btn project-link-btn-dark"
+                                : "project-link-btn"
+                            }
+                          >
+                            <i className="fas fa-play"></i>{" "}
+                            {project.demoLabel || "Try the demo"}
+                          </a>
+                        )}
                       </div>
                     )}
                     {project.tags && (
