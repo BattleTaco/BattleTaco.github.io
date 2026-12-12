@@ -21,6 +21,12 @@ export default function socialMedia() {
       label: "LinkedIn"
     },
     {
+      key: "orcid",
+      className: "orcid",
+      icon: "fab fa-orcid",
+      label: "ORCID"
+    },
+    {
       key: "gmail",
       className: "google",
       icon: "fas fa-envelope",

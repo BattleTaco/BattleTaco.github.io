@@ -30,6 +30,7 @@ const greeting = {
 const socialMediaLinks = {
   github: "https://github.com/BattleTaco",
   linkedin: "https://www.linkedin.com/in/michael-ramirez-ml/",
+  orcid: "https://orcid.org/0009-0009-6923-1062",
   gmail: "galvis14306@gmail.com",
   medium: "https://medium.com/@Michael_Ram",
   stackoverflow: "https://stackoverflow.com/users/13587150/battletaco",

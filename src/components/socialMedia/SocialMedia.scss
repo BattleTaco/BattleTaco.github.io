@@ -64,6 +64,10 @@
   background-color: $kaggle;
 }
 
+.orcid i {
+  background-color: $orcid;
+}
+
 .instagram i {
   background-color: $instagram;
 }
@@ -78,6 +82,7 @@
 .instagram i:hover,
 .stack-overflow i:hover,
 .kaggle i:hover,
+.orcid i:hover,
 .medium i:hover {
   background-color: $textColor;
 }
