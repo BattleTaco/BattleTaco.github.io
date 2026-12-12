@@ -292,8 +292,7 @@ const completedProjects = {
       }
     },
     {
-      title:
-        "Supervised and Unsupervised Learning Experiments",
+      title: "Supervised and Unsupervised Learning Experiments",
       date: "Aug 2025 - Dec 2025",
       association: "Georgia Tech course project",
       description:
