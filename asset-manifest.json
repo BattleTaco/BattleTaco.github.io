@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.3a8c9971.css",
-    "main.js": "/static/js/main.821d4e82.js",
+    "main.js": "/static/js/main.3128b547.js",
     "static/css/307.a441a08c.chunk.css": "/static/css/307.a441a08c.chunk.css",
     "static/js/307.dd005763.chunk.js": "/static/js/307.dd005763.chunk.js",
     "static/css/243.1515d282.chunk.css": "/static/css/243.1515d282.chunk.css",
@@ -33,7 +33,7 @@
     "static/media/Montserrat-Regular.ttf": "/static/media/Montserrat-Regular.3cd786652b8a2e9d41f2.ttf",
     "static/media/paleo_radar.jpg": "/static/media/paleo_radar.5224b762500fcd118ba4.jpg",
     "static/media/paleo_museum.jpg": "/static/media/paleo_museum.6a3365713120f41967da.jpg",
-    "static/media/resume.pdf": "/static/media/resume.4ff70a89501ef7bb2946.pdf",
+    "static/media/resume.pdf": "/static/media/resume.a2dab236a83e1d460f11.pdf",
     "static/media/Agustina.woff": "/static/media/Agustina.eb0c59dda4cc308cba96.woff",
     "static/media/nvidia_logo.png": "/static/media/nvidia_logo.05f5ccebcabdbcb26c7e.png",
     "static/media/manOnTable.svg": "/static/media/manOnTable.8f117eb207e57ed8f89d67d595aceb45.svg",
@@ -42,8 +42,6 @@
     "static/media/contactMailDark.svg": "/static/media/contactMailDark.1db650d351729a0f17b4e3104e6a7b7a.svg",
     "static/media/developerActivity.svg": "/static/media/developerActivity.2c0445cae86f4243433a2f5a22b2c031.svg",
     "static/media/Georgia-Tech-Logo-PNG-Picture1.png": "/static/media/Georgia-Tech-Logo-PNG-Picture1.4606148b23f97825ac51.png",
-    "static/media/datacamp_logo.png": "/static/media/datacamp_logo.f09ed14408c24bb6ece1.png",
-    "static/media/pytorch_cert.png": "/static/media/pytorch_cert.2aaa762785e20b4bf49f.png",
     "static/media/m2.avif": "/static/media/m2.aed055e5eaf78d165a63.avif",
     "static/media/i4.png": "/static/media/i4.16165d355cf7da657c46.png",
     "static/media/skill.svg": "/static/media/skill.35a147662ab0a1d15e579690446e0258.svg",
@@ -57,7 +55,7 @@
     "static/media/tensorflow.svg": "/static/media/tensorflow.2c1801bb18ea8780cb4a759879fe54ce.svg",
     "static/media/fastapi.svg": "/static/media/fastapi.e27a69fbe2d74697fc18093e3871e78c.svg",
     "main.3a8c9971.css.map": "/static/css/main.3a8c9971.css.map",
-    "main.821d4e82.js.map": "/static/js/main.821d4e82.js.map",
+    "main.3128b547.js.map": "/static/js/main.3128b547.js.map",
     "307.a441a08c.chunk.css.map": "/static/css/307.a441a08c.chunk.css.map",
     "307.dd005763.chunk.js.map": "/static/js/307.dd005763.chunk.js.map",
     "243.1515d282.chunk.css.map": "/static/css/243.1515d282.chunk.css.map",
@@ -89,6 +87,6 @@
   },
   "entrypoints": [
     "static/css/main.3a8c9971.css",
-    "static/js/main.821d4e82.js"
+    "static/js/main.3128b547.js"
   ]
 }
