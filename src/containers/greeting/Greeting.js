@@ -9,10 +9,10 @@ import {illustration, greeting} from "../../portfolio";
 import StyleContext from "../../contexts/StyleContext";
 
 const roles = [
-  "ML Engineer, Multimodal ML @ Flock Safety",
-  "Production Computer Vision at Scale",
+  "Machine Learning Engineer, Computer Vision",
+  "Previously Multimodal ML @ Flock Safety",
   "M.S. CS, Machine Learning @ Georgia Tech",
-  "Independent Research You Can Reproduce"
+  "Open to ML Engineering Roles"
 ];
 
 function TypingAnimation() {
