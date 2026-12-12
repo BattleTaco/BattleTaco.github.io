@@ -114,7 +114,7 @@ const educationInfo = {
       duration: "January 2025 - Expected May 2028",
       desc: "Part time, one course at a time, specializing in machine learning.",
       descBullets: [
-        "Completed: Deep Learning, Machine Learning, Reinforcement Learning, Machine Learning for Trading, and AI Ethics. Computer Vision is finished, with the final grade pending.",
+        "Completed: Deep Learning, Machine Learning, Reinforcement Learning, Machine Learning for Trading, and AI Ethics. Computer Vision is finished, with the final grade pending. Next up: Natural Language Processing.",
         "The NFL transformer project below started in Deep Learning; our team kept working on it well after the class ended."
       ]
     },
