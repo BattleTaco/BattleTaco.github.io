@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.3a8c9971.css",
-    "main.js": "/static/js/main.7b37e5e9.js",
+    "main.js": "/static/js/main.6726fc83.js",
     "static/css/307.a441a08c.chunk.css": "/static/css/307.a441a08c.chunk.css",
     "static/js/307.dd005763.chunk.js": "/static/js/307.dd005763.chunk.js",
     "static/css/243.1515d282.chunk.css": "/static/css/243.1515d282.chunk.css",
@@ -33,7 +33,7 @@
     "static/media/Montserrat-Regular.ttf": "/static/media/Montserrat-Regular.3cd786652b8a2e9d41f2.ttf",
     "static/media/paleo_radar.jpg": "/static/media/paleo_radar.5224b762500fcd118ba4.jpg",
     "static/media/paleo_museum.jpg": "/static/media/paleo_museum.6a3365713120f41967da.jpg",
-    "static/media/resume.pdf": "/static/media/resume.a2dab236a83e1d460f11.pdf",
+    "static/media/resume.pdf": "/static/media/resume.de8e05f16d2d399a87d7.pdf",
     "static/media/Agustina.woff": "/static/media/Agustina.eb0c59dda4cc308cba96.woff",
     "static/media/nvidia_logo.png": "/static/media/nvidia_logo.05f5ccebcabdbcb26c7e.png",
     "static/media/manOnTable.svg": "/static/media/manOnTable.8f117eb207e57ed8f89d67d595aceb45.svg",
@@ -55,7 +55,7 @@
     "static/media/tensorflow.svg": "/static/media/tensorflow.2c1801bb18ea8780cb4a759879fe54ce.svg",
     "static/media/fastapi.svg": "/static/media/fastapi.e27a69fbe2d74697fc18093e3871e78c.svg",
     "main.3a8c9971.css.map": "/static/css/main.3a8c9971.css.map",
-    "main.7b37e5e9.js.map": "/static/js/main.7b37e5e9.js.map",
+    "main.6726fc83.js.map": "/static/js/main.6726fc83.js.map",
     "307.a441a08c.chunk.css.map": "/static/css/307.a441a08c.chunk.css.map",
     "307.dd005763.chunk.js.map": "/static/js/307.dd005763.chunk.js.map",
     "243.1515d282.chunk.css.map": "/static/css/243.1515d282.chunk.css.map",
@@ -87,6 +87,6 @@
   },
   "entrypoints": [
     "static/css/main.3a8c9971.css",
-    "static/js/main.7b37e5e9.js"
+    "static/js/main.6726fc83.js"
   ]
 }
